@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensoren und Aktoren mit Arduino</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101827;color:#f4f7fc;font:clamp(18px,2vw,27px)/1.45 system-ui,sans-serif}main{max-width:1450px;margin:auto;padding:clamp(16px,3vw,48px)}h1{font-size:clamp(36px,5vw,74px);line-height:1.05;margin:.25em 0}h2{font-size:1.35em;margin:0 0 .6em}p{margin:.6em 0}header{margin-bottom:1.4em}.tag{color:#8ef0d5;font-size:.72em;font-weight:700;letter-spacing:.12em} .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}section,details{background:#1b293c;border:1px solid #43556b;border-radius:18px;padding:1em}details{margin-top:16px}summary{cursor:pointer;font-weight:bold}label{display:block;margin-top:.75em}input[type=range]{width:100%;accent-color:#8ef0d5;cursor:pointer}button,select{font:inherit;background:#283d55;color:#fff;border:1px solid #7f9ab5;border-radius:9px;padding:.35em .65em;margin:.25em .2em .25em 0}button{cursor:pointer}button:hover{background:#365675}:focus-visible{outline:3px solid #ffdd82;outline-offset:4px}.device{display:flex;align-items:center;gap:.55em;margin:.6em 0}.lamp{width:1.15em;height:1.15em;border-radius:50%;background:#536377;border:2px solid #a8b4c2;flex:none}.lamp.on{background:#ffe477;box-shadow:0 0 18px #ffe477}.muted{color:#d0dceb;font-size:.82em}.servo{display:block;width:125px;height:85px;margin:.3em 0}.servo line{transition:transform .18s ease;transform-origin:60px 65px}.readout{color:#8ef0d5;font-weight:700}pre{overflow:auto;font-size:.65em;background:#111b2c;padding:1em;border-radius:10px}table{border-collapse:collapse;width:100%;font-size:.85em}td,th{border-bottom:1px solid #536377;text-align:left;padding:.4em}@media(max-width:950px){.grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.servo line{transition:none}}
+</style>
+</head>
+<body><main>
+<header><span class="tag">ARDUINO UNO · INTERAKTIVES MODELL</span>
+<h1>Sensoren und Aktoren</h1><p>Baue im Modell eine automatische Schranke mit Warnsignal. Verändere Licht und Abstand und beobachte, wie die Anlage reagiert.</p></header>
+<div class="grid">
+<section><h2>1 · Sensoren messen</h2>
+<label for="light">LDR an A0 · <output id="lightValue"></output></label>
+<input id="light" type="range" min="0" max="1023" value="650" aria-describedby="lightHint">
+<p class="muted" id="lightHint">Links ist es dunkel, rechts hell. Der LDR sitzt in einem Spannungsteiler.</p>
+<label for="distance">Ultraschall · <output id="distanceValue"></output></label>
+<input id="distance" type="range" min="2" max="200" value="80">
+<p class="muted">Der HC-SR04 misst die Laufzeit des Echos. Der Arduino berechnet daraus die Entfernung.</p>
+</section>
+<section><h2>2 · Arduino entscheidet</h2>
+<label for="dark">LED an bei LDR-Wert unter <output id="darkValue"></output></label>
+<input id="dark" type="range" min="0" max="1023" value="400">
+<label for="near">Schranke auf bei Abstand bis <output id="nearValue"></output></label>
+<input id="near" type="range" min="2" max="200" value="25">
+<p id="logic" class="readout"></p>
+<button id="reset">Startwerte laden</button>
+</section>
+<section><h2>3 · Aktoren reagieren</h2>
+<div class="device"><span id="lamp" class="lamp" aria-hidden="true"></span><span id="ledState"></span></div>
+<div id="servoState"></div>
+<svg class="servo" viewBox="0 0 125 85" aria-hidden="true"><path d="M60 65V12 M60 65h53" stroke="#526983" stroke-width="2" stroke-dasharray="5 4"/><line id="arm" x1="60" y1="65" x2="114" y2="65" stroke="#ffdd82" stroke-width="10" stroke-linecap="round"/><circle cx="60" cy="65" r="8" fill="#8ef0d5"/></svg>
+<div id="buzzerState"></div>
+<button id="sound" aria-pressed="false">Ton einschalten</button>
+<p id="soundNotice" class="muted" role="status"></p>
+</section></div>
+<details open><summary>Forscheraufträge</summary>
+<ol><li>Stelle den LDR-Wert auf 390, dann auf 400. Erkläre den Unterschied.</li><li>Stelle den Abstand auf 25 cm, dann auf 26 cm. Was macht die Schranke?</li><li>Ändere beide Grenzwerte so, dass bei einem LDR-Wert von 500 und einem Abstand von 40 cm alle drei Aktoren reagieren.</li></ol>
+<label for="quiz">Welches Bauteil liefert einen Messwert an den Arduino?</label>
+<select id="quiz"><option value="">Antwort wählen</option><option value="servo">Servo</option><option value="ldr">LDR im Spannungsteiler</option><option value="led">LED</option></select><button id="check">Prüfen</button>
+<p id="feedback" role="status"></p>
+<details><summary>Lösungen</summary><ol><li>Bei 390 leuchtet die LED. Bei 400 bleibt sie aus, weil 400 nicht kleiner als 400 ist.</li><li>Bei 25 cm öffnet die Schranke und der Summer meldet das Fahrzeug. Bei 26 cm ist die Schranke zu und der Summer aus.</li><li>Zum Beispiel LED-Grenze 501 und Schranken-Grenze 40 cm.</li></ol></details>
+</details>
+<details><summary>Anschlüsse und Arduino-Sketch</summary>
+<table><thead><tr><th>Bauteil</th><th>Anschluss am Arduino Uno</th></tr></thead><tbody>
+<tr><td>LDR und 10-kΩ-Widerstand</td><td>LDR zwischen 5 V und A0. Widerstand zwischen A0 und GND.</td></tr>
+<tr><td>HC-SR04</td><td>Trig an D9, Echo an D10, VCC an 5 V, GND an GND.</td></tr>
+<tr><td>LED</td><td>Anode über 330 Ω an D7, Kathode an GND.</td></tr>
+<tr><td>Passiver Piezo-Summer</td><td>Signal an D8, Masse an GND.</td></tr>
+<tr><td>Servo SG90</td><td>Signalleitung an D6. Servo über eine geeignete externe 5-V-Quelle versorgen und deren GND mit Arduino-GND verbinden.</td></tr>
+</tbody></table>
+<p>Der Sketch übernimmt die eingestellten Grenzwerte. Das Modell zeigt die Reaktion sofort. Am Aufbau bewegt sich der Servo mit seiner eigenen Geschwindigkeit.</p>
+<pre id="sketch"></pre>
+</details></main>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const sliders = ["light", "distance", "dark", "near"];
+const defaults = [650, 80, 400, 25];
+let audioContext, oscillator;
+let audioEnabled = false;
+function setBuzzer(active) {
+  if (active && audioEnabled && !oscillator) {
+    oscillator = audioContext.createOscillator();
+    const volume = audioContext.createGain();
+    oscillator.frequency.value = 880;
+    volume.gain.value = 0.035;
+    oscillator.connect(volume).connect(audioContext.destination);
+    oscillator.start();
+  } else if ((!active || !audioEnabled) && oscillator) {
+    oscillator.stop();
+    oscillator.disconnect();
+    oscillator = null;
+  }
+}
+function update() {
+  const [light, distance, dark, near] = sliders.map(id => Number(get(id).value));
+  const ledOn = light < dark;
+  const gateOpen = distance <= near;
+  [light, distance + " cm", dark, near + " cm"].forEach((value, index) => {
+    get(sliders[index] + "Value").value = value;
+  });
+  get("logic").textContent = light + (ledOn ? " < " : " ≥ ") + dark + "  ·  " + distance + (gateOpen ? " ≤ " : " > ") + near + " cm";
+  get("lamp").classList.toggle("on", ledOn);
+  get("ledState").textContent = "LED · " + (ledOn ? "an" : "aus");
+  get("servoState").textContent = gateOpen ? "Servo · offen (90°)" : "Servo · geschlossen (0°)";
+  get("arm").style.transform = gateOpen ? "rotate(-90deg)" : "rotate(0deg)";
+  get("buzzerState").textContent = "Summer · " + (gateOpen ? "an" : "aus");
+  setBuzzer(gateOpen);
+  get("sketch").textContent = [
+    "#include <Servo.h>", "", "Servo schranke;",
+    "const int lichtGrenze = " + dark + ";",
+    "const int abstandGrenze = " + near + ";", "",
+    "void setup() {", "  pinMode(7, OUTPUT);  // LED", "  pinMode(8, OUTPUT);  // Piezo",
+    "  pinMode(9, OUTPUT);  // Trig", "  pinMode(10, INPUT);  // Echo",
+    "  schranke.attach(6);", "  schranke.write(0);", "}", "",
+    "void loop() {", "  int licht = analogRead(A0);",
+    "  digitalWrite(7, licht < lichtGrenze ? HIGH : LOW);", "",
+    "  digitalWrite(9, LOW);", "  delayMicroseconds(2);",
+    "  digitalWrite(9, HIGH);", "  delayMicroseconds(10);",
+    "  digitalWrite(9, LOW);",
+    "  unsigned long dauer = pulseIn(10, HIGH, 25000);",
+    "  // Schall legt den Weg zum Objekt und zurück zurück.",
+    "  float abstand = dauer * 0.0343 / 2.0;",
+    "  bool fahrzeugDa = dauer > 0 && abstand <= abstandGrenze;", "",
+    "  schranke.write(fahrzeugDa ? 90 : 0);",
+    "  if (fahrzeugDa) {", "    tone(8, 880);", "  } else {", "    noTone(8);", "  }",
+    "  delay(70);", "}"
+  ].join("\n");
+}
+sliders.forEach(id => get(id).addEventListener("input", update));
+get("reset").addEventListener("click", () => {
+  sliders.forEach((id, index) => get(id).value = defaults[index]);
+  update();
+});
+get("sound").addEventListener("click", async () => {
+  const button = get("sound");
+  button.disabled = true;
+  try {
+    if (!audioEnabled) {
+      audioContext ??= new (window.AudioContext || window.webkitAudioContext)();
+      await audioContext.resume();
+    }
+    audioEnabled = !audioEnabled;
+    button.textContent = audioEnabled ? "Ton ausschalten" : "Ton einschalten";
+    button.setAttribute("aria-pressed", String(audioEnabled));
+    get("soundNotice").textContent = "";
+    update();
+  } catch {
+    get("soundNotice").textContent = "Die Tonausgabe ist in diesem Browser gerade nicht verfügbar.";
+  } finally {
+    button.disabled = false;
+  }
+});
+get("check").addEventListener("click", () => {
+  const answer = get("quiz").value;
+  get("feedback").textContent = answer === "ldr" ? "Richtig. Der Arduino liest die Spannung am Eingang A0." :
+    answer ? "Überlege, welches Bauteil auf die Helligkeit reagiert und einen Eingangswert liefert." : "Wähle zuerst eine Antwort.";
+});
+update();
+</script></body></html>
