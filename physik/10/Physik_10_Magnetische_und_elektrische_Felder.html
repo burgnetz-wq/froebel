@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnetische und elektrische Felder · Physik 10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101827;color:#f3f7ff;font:clamp(18px,1.7vw,26px)/1.5 system-ui}header{position:sticky;top:0;z-index:2;background:#101827;padding:.6rem 1rem;border-bottom:1px solid #637b98}main,nav{max-width:1200px;margin:auto}main{padding:1rem 1rem 3rem}nav,.controls{display:flex;gap:.55rem;flex-wrap:wrap}button{font:inherit;background:#273d59;color:inherit;border:1px solid #829cb9;border-radius:.45rem;padding:.45rem .7rem;cursor:pointer}button[aria-pressed=true]{background:#ffd479;color:#182133;border-color:#ffd479}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #7de9f0;outline-offset:3px}h1,h2,h3{line-height:1.2}h1{font-size:clamp(32px,4vw,56px);margin:.3em 0}h2{margin-top:0}small{color:#b8cee4}section,details{background:#1b293c;border-radius:.7rem;padding:1rem;margin:1rem 0}details{background:#24354b}summary{cursor:pointer;font-weight:700;color:#ffd479}canvas{display:block;width:100%;max-width:850px;height:auto;background:#101827;border-radius:.5rem;margin:.65rem 0}output{color:#7de9f0}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:.4rem;border-bottom:1px solid #607894}input[type=range]{width:min(65vw,420px);accent-color:#ffd479}aside{border-left:4px solid #7de9f0;padding-left:.7rem}.scroll{overflow:auto}
+</style>
+<header><nav aria-label="Unterrichtsabschnitte">
+<button data-tab="pole" aria-pressed="true">1 Pole</button><button data-tab="feld" aria-pressed="false">2 Feldlinien</button><button data-tab="vergleich" aria-pressed="false">3 Felder vergleichen</button><button data-tab="induktion" aria-pressed="false">Transfer</button>
+</nav></header>
+<main><small>Physik · Klasse 10 · Lehrermaterial</small><h1>Magnetische und elektrische Felder</h1>
+<section id="pole"><h2>Was geschieht zwischen zwei Magneten?</h2>
+<p>Ein Ringmagnet schwebt über einem zweiten Ringmagneten auf einer senkrechten Führung. Welche Pole zeigen zueinander? Welche Kräfte wirken auf den oberen Magneten?</p>
+<div class="controls"><button id="turn">Rechten Magneten umdrehen</button></div>
+<canvas id="magnets" width="760" height="180" aria-label="Zwei Stabmagnete mit Kraftpfeilen">Zwei Stabmagnete mit Kraftpfeilen</canvas><output id="force" aria-live="polite"></output>
+<details><summary>Versuch und Zeitplan · 40 Minuten</summary><p><b>5 min</b> Ringmagnete vorführen und Vermutungen sammeln. <b>12 min</b> Stab- und Ringmagnete paarweise untersuchen. Drei Begegnungen protokollieren: N–N, S–S und N–S. <b>13 min</b> Kraftpfeile für beide Stabmagnete und den schwebenden Ringmagneten zeichnen. <b>10 min</b> Ergebnisse vergleichen und das Tafelbild sichern.</p><p>Material: Stab- und Ringmagnete, Führung für Ringmagnete, Papier und Stift.</p></details>
+<details><summary>Tafelbild und Lösung</summary><p>Gleichnamige Pole stoßen sich ab, ungleichnamige ziehen sich an. Auf die beiden Magnete wirken gleich große, entgegengesetzte Kräfte. Beim schwebenden Ringmagneten halten sich am oberen Magneten die magnetische Kraft nach oben und die Gewichtskraft nach unten die Waage.</p><p><b>Vertiefung:</b> Was entsteht, wenn man einen Stabmagneten teilt? Jedes Teilstück besitzt wieder einen Nord- und einen Südpol.</p></details></section>
+<section id="feld" hidden><h2>Wie lässt sich ein Magnetfeld sichtbar machen?</h2>
+<p>Eisenfeilspäne zeigen ein Muster. Eine Kompassnadel zeigt zusätzlich die Richtung. Bewege die Modellsonde und vergleiche die Richtung an mehreren Orten.</p>
+<label>Position der Sonde <input id="probe" type="range" min="0" max="360" value="90"> <output id="probeValue"></output></label>
+<canvas id="field" width="760" height="320" aria-label="Magnetfeld mit beweglicher Kompasssonde">Magnetfeld mit beweglicher Kompasssonde</canvas>
+<details><summary>Versuch und Zeitplan · 40 Minuten</summary><p><b>5 min</b> Eisenfeilspäne über einem Stabmagneten zeigen. <b>15 min</b> Auf Papier die Lage des Magneten markieren und an mindestens sechs Punkten die Richtung der Kompassnadel einzeichnen. <b>10 min</b> Pfeile zu Feldlinien ergänzen. <b>10 min</b> Modellregeln sichern und die Messung besprechen.</p><p>Material: Stabmagnet, Papier, Kompasse und Eisenfeilspäne in einer geschlossenen Dose. Optional: Hall-Sensor mit Arduino. Bei gleichem Abstand und fester Sensororientierung lassen sich Messpunkte vergleichen. Der Sensor erfasst die Feldkomponente entlang seiner Messachse.</p></details>
+<details><summary>Tafelbild und Lösung</summary><p>Außerhalb des Magneten verlaufen die Feldlinien vom Nordpol zum Südpol und schließen sich im Magneten. Die Nordspitze des Kompasses zeigt lokal in Feldrichtung. Feldlinien schneiden einander nicht. Wo die Linien in derselben Darstellung dichter liegen, wird ein stärkeres Feld dargestellt.</p></details></section>
+<section id="vergleich" hidden><h2>Elektrisches und magnetisches Feld vergleichen</h2>
+<p>Ein geriebener Kunststoffstab zieht Papierschnipsel an. Ein Magnet zieht eine Büroklammer an. Woran lässt sich im Versuch erkennen, welche Wechselwirkung jeweils vorliegt?</p>
+<div class="scroll"><table><thead><tr><th>Merkmal</th><th>Elektrisches Feld</th><th>Magnetisches Feld</th></tr></thead><tbody>
+<tr><th>Beispiel</th><td>Geladener Kunststoffstab oder Kondensator</td><td>Stabmagnet oder stromdurchflossene Spule</td></tr>
+<tr><th>Feldrichtung</th><td>Kraftrichtung auf eine positive Probeladung</td><td>Richtung der Nordspitze einer Kompassnadel</td></tr>
+<tr><th>Feldlinien</th><td>Von Plus nach Minus im Feld eines geladenen Plattenpaars</td><td>Geschlossene Linien. Außen von Nord nach Süd.</td></tr>
+</tbody></table></div>
+<details><summary>Versuche und Zeitplan · 40 Minuten</summary><p><b>5 min</b> Beide Anziehungen vorführen. <b>12 min</b> Kunststoffstab und Magnet mit Papier, Stahlklammer und Kompass vergleichen. Beobachtungen in einer Tabelle sammeln. <b>10 min</b> Die Feldlinienbilder eines geladenen Plattenpaars und eines Stabmagneten zeichnen. <b>8 min</b> Den Induktionsversuch durchführen. <b>5 min</b> Kontrollfragen beantworten.</p><p>Material: Kunststoffstab, Wolltuch, Papierschnipsel, Magnet, Stahlklammer, Kompass, Spule und empfindliches Voltmeter.</p></details>
+<details><summary>Erwartungshorizont</summary><p>Der geladene Stab kann auch neutrale Papierschnipsel anziehen, weil sich Ladungen darin geringfügig verschieben. Eine für das Feld geeignete Kompassnadel richtet sich am Magnetfeld aus. Die bloße Beobachtung „zieht an“ genügt für die Zuordnung nicht.</p></details></section>
+<section id="induktion" hidden><h2>Vom Magnetfeld zur Induktion</h2>
+<p>Schließe eine Spule an ein empfindliches Voltmeter an. Vergleiche drei Fälle und sage den Ausschlag voraus.</p>
+<div class="controls" aria-label="Bewegung des Magneten"><button data-case="in" aria-pressed="false">Hineinschieben</button><button data-case="still" aria-pressed="false">Festhalten</button><button data-case="out" aria-pressed="false">Herausziehen</button></div>
+<p><output id="induction" aria-live="polite">Wähle einen Fall.</output></p>
+<aside>Wird die Spule im Magnetfeld eines Generators gleichmäßig gedreht, ändert sich der magnetische Fluss durch die Spule fortlaufend. Die induzierte Spannung wechselt periodisch ihr Vorzeichen.</aside>
+<details><summary>Kontrollfragen mit Lösungen</summary><ol><li>Warum bleibt die Anzeige bei einem ruhenden Magneten in der Spule auf null? <b>Der magnetische Fluss durch die Spule bleibt konstant.</b></li><li>Wodurch ändert sich die Richtung des Ausschlags? <b>Beim Herausziehen kehrt sich gegenüber dem Hineinschieben die Richtung der Flussänderung um.</b></li><li>Was ändert sich bei schnellerer Bewegung? <b>Der Fluss ändert sich in kürzerer Zeit. Der Betrag der induzierten Spannung wird größer.</b></li></ol></details></section>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('[data-tab]')];
+function selectTab(index,focus=false){
+  tabs.forEach((tab,i)=>{
+    tab.setAttribute('aria-pressed',i===index);
+    document.getElementById(tab.dataset.tab).hidden=i!==index;
+  });
+  window.scrollTo(0,0);
+  if(focus) tabs[index].focus();
+}
+tabs.forEach((tab,index)=>tab.addEventListener('click',()=>selectTab(index)));
+document.addEventListener('keydown',event=>{
+  if(event.target.closest('input,button,summary')||event.altKey||event.ctrlKey||event.metaKey) return;
+  const step={'ArrowLeft':-1,'ArrowRight':1}[event.key];
+  if(step){event.preventDefault();selectTab((tabs.findIndex(tab=>tab.getAttribute('aria-pressed')==='true')+step+tabs.length)%tabs.length);}
+});
+function arrow(ctx,x,y,endX,endY,color){
+  const direction=Math.atan2(endY-y,endX-x);
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(endX,endY);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(endX,endY);
+  ctx.lineTo(endX-13*Math.cos(direction-.5),endY-13*Math.sin(direction-.5));
+  ctx.lineTo(endX-13*Math.cos(direction+.5),endY-13*Math.sin(direction+.5));ctx.fill();
+}
+function magnet(ctx,x,y,w,h,northLeft){
+  const poles=northLeft?['N','S']:['S','N'];
+  poles.forEach((pole,i)=>{
+    ctx.fillStyle=pole==='N'?'#a52b3f':'#185c9b';
+    ctx.fillRect(x+i*w/2,y,w/2,h);
+    ctx.fillStyle='white';ctx.font='bold 26px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(pole,x+w/4+i*w/2,y+h/2);
+  });
+}
+let repel=true;
+const force=document.getElementById('force'), magnets=document.getElementById('magnets');
+function drawPoles(){
+  const ctx=magnets.getContext('2d');ctx.clearRect(0,0,760,180);
+  magnet(ctx,120,32,190,70,false);magnet(ctx,450,32,190,70,repel);
+  arrow(ctx,215,138,repel?135:295,138,'#ffd479');arrow(ctx,545,138,repel?625:465,138,'#ffd479');
+  force.textContent=repel?'N und N stoßen sich ab.':'N und S ziehen sich an.';
+}
+document.getElementById('turn').addEventListener('click',()=>{repel=!repel;drawPoles();});
+drawPoles();
+
+const field=document.getElementById('field'), probe=document.getElementById('probe');
+function vector(x,y){
+  const northX=x-480,southX=x-280,dy=y-160;
+  const north=Math.max(8,Math.hypot(northX,dy))**3,south=Math.max(8,Math.hypot(southX,dy))**3;
+  const dx=northX/north-southX/south, vertical=dy/north-dy/south;
+  const magnitude=Math.hypot(dx,vertical);
+  return [dx/magnitude,vertical/magnitude];
+}
+function drawField(){
+  const ctx=field.getContext('2d');ctx.clearRect(0,0,760,320);
+  ctx.strokeStyle='#7bafc2';ctx.lineWidth=1.5;
+  for(const degrees of [-145,-112,-80,-50,-22,22,50,80,112,145]){
+    const angle=degrees*Math.PI/180;
+    let x=480+12*Math.cos(angle),y=160+12*Math.sin(angle);
+    ctx.beginPath();ctx.moveTo(x,y);
+    for(let i=0;i<420;i++){
+      const [dx,dy]=vector(x,y);x+=dx*2;y+=dy*2;
+      if(x<0||x>760||y<0||y>320||Math.hypot(x-280,y-160)<10)break;
+      ctx.lineTo(x,y);
+      
+    }
+    ctx.stroke();
+  }
+  arrow(ctx,524,160,542,160,'#7de9f0');
+  magnet(ctx,280,140,200,40,false);
+  const angle=Number(probe.value)*Math.PI/180;
+  const x=380+220*Math.cos(angle),y=160-116*Math.sin(angle);
+  const [dx,dy]=vector(x,y);
+  ctx.fillStyle='#24354b';ctx.beginPath();ctx.arc(x,y,26,0,2*Math.PI);ctx.fill();
+  arrow(ctx,x-dx*18,y-dy*18,x+dx*18,y+dy*18,'#ffd479');
+  document.getElementById('probeValue').textContent=probe.value+'°';
+}
+probe.addEventListener('input',drawField);drawField();
+const cases={
+  in:'Der magnetische Fluss ändert sich. Das Voltmeter schlägt kurz in eine Richtung aus.',
+  still:'Der magnetische Fluss bleibt konstant. Das Voltmeter zeigt 0 V.',
+  out:'Die Flussänderung kehrt sich um. Das Voltmeter schlägt kurz in die Gegenrichtung aus.'
+};
+document.querySelectorAll('[data-case]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-case]').forEach(option=>option.setAttribute('aria-pressed',option===button));
+  document.getElementById('induction').textContent=cases[button.dataset.case];
+}));
+</script></html>
