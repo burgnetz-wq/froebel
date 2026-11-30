@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generator: Sinuskurve, Schleifringe und Kommutator – Physik 10</title>
+<style>
+:root{--bg:#edf3f8;--panel:#fff;--ink:#182b3f;--muted:#506579;--line:#cddbe7;--navy:#142a42;--blue:#1675c5;--blue-soft:#e5f2fd;--orange:#c97b11;--orange-soft:#fff2dd;--positive:#0c8c6c;--shadow:0 7px 22px rgba(28,55,79,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.48}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #efb24a;outline-offset:3px}button:disabled{opacity:.5;cursor:not-allowed}
+header{background:linear-gradient(115deg,#152c47 0%,#234d6c 100%);color:white;padding:23px max(22px,calc((100vw - 1460px)/2)) 24px}header .overline{font-size:.84rem;letter-spacing:.14em;font-weight:750;color:#b5e5ff}header h1{font-size:clamp(1.65rem,3.2vw,2.6rem);line-height:1.12;margin:8px 0 9px}header p{font-size:1.03rem;color:#deedf7;max-width:1000px;margin:0}main{max-width:1480px;margin:auto;padding:20px 20px 52px}
+.modebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}.modebar .mode-label{font-weight:750;margin-right:6px}.mode-btn{border:2px solid #b5c7d7;border-radius:13px;padding:11px 17px;background:white;color:var(--ink);font-weight:750;font-size:1.02rem}.mode-btn[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 4px 12px #183e6530}.mode-btn small{display:block;text-align:left;font-size:.83rem;font-weight:550;opacity:.9}.modebar .hint{margin-left:auto;color:var(--muted);font-size:.89rem}
+.workspace{display:grid;grid-template-columns:minmax(390px,.95fr) minmax(490px,1.05fr);gap:16px}.panel{background:var(--panel);border:1px solid #dbe5ed;border-radius:18px;box-shadow:var(--shadow);padding:17px;min-width:0}.paneltop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}.panel h2{font-size:1.27rem;margin:0}.chip{font-weight:850;background:#e9f1f8;color:#153957;border-radius:9px;padding:6px 12px;font-variant-numeric:tabular-nums}.figure-svg{width:100%;height:auto;display:block}.model-visual{background:#f7fbfe;border-radius:13px;border:1px solid #e0eaf2;overflow:hidden}.model-visual text,.graph text,.contact-svg text,.mini-graph text{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}.figure-caption{text-align:center;margin:5px 0 3px;color:#586f83;font-size:.86rem}
+.controls{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.sliderhead{display:flex;justify-content:space-between;font-weight:750;gap:10px;margin-bottom:4px}input[type=range]{accent-color:#176fb5;width:100%;height:30px;margin:0 0 8px;cursor:pointer}.actions{display:flex;gap:8px;flex-wrap:wrap}.action{background:#edf4fa;border:1px solid #b6cee0;color:#153852;border-radius:10px;padding:10px 13px;min-height:44px;font-weight:750}.action.primary{background:#116aaf;color:#fff;border-color:#116aaf}.action:hover,.quick:hover,.tool:hover{filter:brightness(.96)}.quickrow{margin-top:11px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.quickrow span{font-size:.85rem;color:var(--muted);margin-right:5px}.quick{border:1px solid #cfdae5;border-radius:8px;padding:6px 10px;background:white;font-size:.86rem;font-weight:700}.quick[aria-pressed=true]{border-color:#0b6dac;background:#e9f5ff}
+.graphbox{background:#fbfdff;border:1px solid #e0eaf2;border-radius:13px;overflow:hidden}.graph{width:100%;height:auto;display:block}.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:5px 5px 1px}.legend .swatch{display:inline-block;width:26px;height:4px;border-radius:3px;vertical-align:middle;margin-right:5px}.smallcheck{display:inline-flex;gap:7px;align-items:center;cursor:pointer;color:var(--muted);font-size:.9rem}.smallcheck input{width:18px;height:18px;accent-color:#256ca8}.meter-row{display:grid;grid-template-columns:1.05fr 1fr;gap:11px;margin-top:13px}.meter{background:#f0f6fa;border-radius:12px;padding:13px 15px}.meter-label{color:#526a7e;font-weight:720;font-size:.87rem}.meter strong{font-size:clamp(1.7rem,3vw,2.2rem);font-variant-numeric:tabular-nums;line-height:1.3}.meter .unit{font-size:1rem;font-weight:650}.meter p{margin:1px 0 0;font-size:.83rem;color:#526579}.meter .smallvalue{font-size:1.18rem;line-height:1.5;display:block}.detail{font-size:.99rem;line-height:1.42;margin:12px 2px 0}.detail strong{color:#143951}
+.below{margin-top:17px}.teachgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.concept h3{margin:0 0 8px;font-size:1.07rem}.concept p{margin:0 0 6px}.formula{display:block;font-size:1.33rem;font-weight:770;letter-spacing:.005em;color:#153f62;margin:9px 0 2px}.concept .sub{color:#526579;font-size:.91rem}.toolrow{display:flex;flex-wrap:wrap;gap:11px;margin-top:17px}.tool{display:inline-flex;align-items:center;gap:8px;border:1px solid #b8cce0;border-radius:12px;color:#164465;background:white;padding:11px 16px;font-weight:800}.tool.main{background:#17486d;border-color:#17486d;color:white}.task{margin-top:17px}.task h3{margin:0 0 6px}.task p{margin:0 0 12px}.answer-row{display:flex;flex-wrap:wrap;gap:9px}.answer{background:#f4f8fc;border:1px solid #b9cddd;padding:10px 14px;border-radius:9px;font-weight:690}.answer.correct{background:#d9f7e8;border-color:#218d65}.answer.wrong{background:#fff0e9;border-color:#d46d51}.feedback{min-height:28px;margin-top:10px;font-weight:750}
+.overlay{position:fixed;inset:0;background:#142940b8;z-index:50;display:none;overflow:auto;padding:24px}.overlay.show{display:flex;align-items:flex-start;justify-content:center}.dialog{max-width:1110px;background:#fff;border-radius:17px;width:100%;box-shadow:0 17px 70px #091a2c70;padding:24px 25px 30px;margin:auto}.dialog header{padding:0;background:none;color:var(--ink);display:flex;justify-content:space-between;gap:14px;align-items:flex-start}.dialog h2{font-size:clamp(1.55rem,3.2vw,2.25rem);margin:0 0 8px}.dialog header p{color:#4c667a;margin:0;font-size:1.02rem}.close{border:1px solid #bcd0df;background:#eef4f8;border-radius:9px;font-size:1.25rem;padding:5px 15px;font-weight:850;color:#1e3b52;min-width:47px}.board-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}.board-box{border:2px solid #d6e2ed;border-radius:14px;padding:15px;min-width:0}.board-box h3{font-size:1.35rem;margin:0 0 7px}.board-box p{margin:7px 0}.mini-graph{width:100%;height:auto;background:#fafcff;border-radius:11px}.chalk{font-size:1.22rem;line-height:1.55;margin-top:16px}.chalk p{margin:8px 0}.keynote{margin-top:12px;background:#f2f6fa;padding:13px 17px;border-left:5px solid #1a6ea9;font-weight:740;border-radius:4px 10px 10px 4px}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:16px}.comparison>div{border:1px solid #d2e1ec;border-radius:12px;padding:13px;background:#fafdff}.comparison h3{margin:1px 0 8px}.contact-svg{width:100%;height:auto;display:block}.comparison p{margin:10px 0 0}.steps{margin-top:14px;font-size:1.09rem}.steps p{margin:6px 0}.fineprint{color:#506679;font-size:.91rem}.board-footer{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}.status{font-size:.85rem;color:#597185;margin:10px 0 0}
+@media(max-width:1120px){.workspace{grid-template-columns:1fr}.model-visual{max-width:740px;margin:auto}.teachgrid{grid-template-columns:1fr 1fr}.modebar .hint{margin-left:0}}@media(max-width:690px){main{padding:12px 10px 35px}.panel{padding:12px;border-radius:13px}.teachgrid,.meter-row,.board-grid,.comparison{grid-template-columns:1fr}.modebar .mode-label{width:100%}.mode-btn{flex:1;min-width:190px}.overlay{padding:5px}.dialog{padding:14px;border-radius:10px}.toolrow{gap:7px}.tool{padding:10px 12px}.action{flex:1}}
+@media print{header{color:#111;background:white}.modebar,.controls,.toolrow,.task,.overlay{display:none!important}.workspace,.teachgrid{display:block}.panel{page-break-inside:avoid;box-shadow:none;margin-bottom:10px}main{max-width:none;padding:0}.meter-row{display:flex}.graph,.model-visual{max-height:340px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="overline">PHYSIK · KLASSE 10 · ELEKTROMAGNETISCHE INDUKTION</div>
+  <h1>Warum entsteht eine Sinuskurve?</h1>
+  <p>Drehe eine Spule im Magnetfeld. Vergleiche, was <strong>Schleifringe</strong> und ein <strong>Kommutator</strong> aus derselben induzierten Spannung machen.</p>
+</header>
+<main>
+  <div class="modebar" role="group" aria-label="Kontaktsystem auswählen">
+    <span class="mode-label">Kontaktsystem:</span>
+    <button class="mode-btn" id="modeSlip" aria-pressed="true" type="button">Schleifringe<small>Wechselspannung · Sinuskurve</small></button>
+    <button class="mode-btn" id="modeComm" aria-pressed="false" type="button">Kommutator<small>Pulsierende Gleichspannung</small></button>
+    <span class="hint">Beide Generatoren besitzen hier dieselbe rotierende Spule.</span>
+  </div>
+  <div class="workspace">
+    <section class="panel" aria-label="Rotierendes Spulenmodell">
+      <div class="paneltop"><h2>1 · Rotierende Spule</h2><span class="chip" id="angleChip">0°</span></div>
+      <div class="model-visual">
+        <svg class="figure-svg" id="modelSvg" viewBox="0 0 640 480" role="img" aria-label="Schematische rotierende Spule zwischen Magnetpolen, mit Schleifring- oder Kommutatorkontakten">
+          <defs>
+            <marker id="BArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#87a4bc"/></marker>
+            <linearGradient id="copper" x1="0" y1="0" x2="1" y2=".35"><stop stop-color="#db863b"/><stop offset=".48" stop-color="#ffce80"/><stop offset="1" stop-color="#a85319"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="640" height="480" fill="#f7fbfe"/>
+          <rect x="12" y="125" width="109" height="211" rx="13" fill="#ba5156"/><text x="66" y="243" font-size="53" text-anchor="middle" font-weight="900" fill="white">N</text>
+          <rect x="519" y="125" width="109" height="211" rx="13" fill="#367dbc"/><text x="574" y="243" font-size="53" text-anchor="middle" font-weight="900" fill="white">S</text>
+          <g stroke="#91b0c9" stroke-width="3" stroke-dasharray="7 8" marker-end="url(#BArrow)" opacity=".62">
+            <line x1="139" y1="158" x2="505" y2="158"/><line x1="139" y1="207" x2="505" y2="207"/><line x1="139" y1="267" x2="505" y2="267"/><line x1="139" y1="315" x2="505" y2="315"/>
+          </g>
+          <text x="415" y="112" font-size="17" fill="#507591" font-weight="700">Magnetfeld B →</text>
+          <g>
+            <circle cx="320" cy="62" r="43" fill="white" stroke="#b6cddd" stroke-width="2"/><path d="M320 27 V19 M320 105 V97 M276 62 H284 M356 62 H364" stroke="#7194ad" stroke-width="2"/>
+            <line id="dialNeedle" x1="320" y1="62" x2="320" y2="27" stroke="#e18a28" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="320" cy="62" r="6" fill="#e18a28"/><text x="320" y="120" font-size="16" text-anchor="middle" fill="#496a83" font-weight="800">Drehwinkel θ</text>
+          </g>
+          <line x1="320" y1="139" x2="320" y2="444" stroke="#879daf" stroke-width="8" opacity=".31" stroke-linecap="round"/>
+          <g id="coilLayer" stroke="url(#copper)" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+            <path id="coilPath" d="M238 313 L238 179 L402 179 L402 313"/>
+            <path id="coilLeadA" d="M238 313 L291 361 L291 381"/>
+            <path id="coilLeadB" d="M402 313 L349 361 L349 381"/>
+          </g>
+          <g id="coilDots"><circle id="dotA" cx="238" cy="313" r="6" fill="#fff" stroke="#a35b21" stroke-width="2"/><circle id="dotB" cx="402" cy="313" r="6" fill="#fff" stroke="#a35b21" stroke-width="2"/></g>
+          <text id="labelA" x="214" y="241" fill="#74400c" font-size="20" font-weight="850" text-anchor="middle">A</text>
+          <text id="labelB" x="427" y="241" fill="#74400c" font-size="20" font-weight="850" text-anchor="middle">B</text>
+          <g id="slipModel">
+            <ellipse cx="291" cy="397" rx="23" ry="12" fill="none" stroke="#d28b35" stroke-width="9"/><ellipse cx="349" cy="397" rx="23" ry="12" fill="none" stroke="#d28b35" stroke-width="9"/>
+            <rect x="249" y="391" width="25" height="12" rx="3" fill="#34495a"/><rect x="367" y="391" width="25" height="12" rx="3" fill="#34495a"/>
+            <path d="M249 397 H219 V437 M392 397 H421 V437" fill="none" stroke="#34495a" stroke-width="4"/>
+            <text x="320" y="429" text-anchor="middle" fill="#49677d" font-size="17" font-weight="750">2 Schleifringe</text>
+          </g>
+          <g id="commModel" style="display:none">
+            <g id="commArcRotor"></g>
+            <rect x="240" y="390" width="43" height="13" rx="4" fill="#34495a"/>
+            <rect x="357" y="390" width="43" height="13" rx="4" fill="#34495a"/>
+            <path d="M240 397 H219 V437 M400 397 H421 V437" fill="none" stroke="#34495a" stroke-width="4"/>
+            <text x="320" y="448" text-anchor="middle" fill="#49677d" font-size="16" font-weight="750">2 geteilte Halbringe</text>
+          </g>
+          <text x="195" y="459" text-anchor="middle" fill="#607b8e" font-size="17">Bürste 1</text><text x="448" y="459" text-anchor="middle" fill="#607b8e" font-size="17">Bürste 2</text>
+        </svg>
+      </div>
+      <p class="figure-caption">Schematische räumliche Projektion; die Drehachse liegt in der Spulenebene.</p>
+      <div class="controls">
+        <label class="sliderhead" for="angleRange"><span>Drehwinkel verändern</span><span id="angleReadout">0° von 720°</span></label>
+        <input type="range" id="angleRange" min="0" max="720" step="1" value="0" aria-label="Drehwinkel in Grad">
+        <div class="actions">
+          <button type="button" class="action" id="back15">−15°</button>
+          <button type="button" class="action" id="forward15">+15°</button>
+          <button type="button" class="action primary" id="playPause">▶ Start</button>
+          <button type="button" class="action" id="reset">↺ Rücksetzen</button>
+        </div>
+        <div class="quickrow"><span>Wichtige Stellungen:</span><button class="quick" data-angle="0">0°</button><button class="quick" data-angle="90">90°</button><button class="quick" data-angle="180">180°</button><button class="quick" data-angle="270">270°</button><button class="quick" data-angle="360">360°</button></div>
+      </div>
+    </section>
+    <section class="panel" aria-label="Spannungsdiagramm">
+      <div class="paneltop"><h2>2 · Entstehende Spannung</h2><span class="chip" id="typeChip">Wechselspannung</span></div>
+      <div class="graphbox">
+        <svg class="graph" id="graphSvg" viewBox="0 0 760 355" role="img" aria-label="Synchrones Spannungsdiagramm über zwei volle Umdrehungen">
+          <rect width="760" height="355" fill="#fbfdff"/>
+          <g id="gridLines"></g>
+          <path id="otherWave" fill="none" stroke="#9aabb9" stroke-width="3" stroke-dasharray="7 7" stroke-linejoin="round" opacity="0"/>
+          <path id="fullWave" fill="none" stroke="#1675c5" stroke-width="4" opacity=".23" stroke-linejoin="round"/>
+          <path id="traceWave" fill="none" stroke="#1675c5" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <line id="markerLine" x1="66" y1="28" x2="66" y2="304" stroke="#e28d29" stroke-width="2.8" stroke-dasharray="5 6"/>
+          <circle id="markerPoint" cx="66" cy="167" r="8" fill="#e28d29" stroke="#fff" stroke-width="3"/>
+          <rect id="markLabelBg" x="77" y="15" rx="8" width="106" height="31" fill="#fceacf"/>
+          <text id="markLabel" x="87" y="37" font-size="17" font-weight="800" fill="#6c470b">θ = 0°</text>
+          <text x="379" y="347" font-size="18" font-weight="750" text-anchor="middle" fill="#345773">Drehwinkel θ</text>
+          <text x="22" y="26" font-size="18" font-weight="800" fill="#345773">u / Û</text>
+        </svg>
+      </div>
+      <div class="legend"><div><span id="legendSwatch" class="swatch" style="background:#1675c5"></span><strong id="legendName">Sinuskurve</strong> <span style="color:#667b8b;font-size:.83rem">(2 Umdrehungen)</span></div><label class="smallcheck"><input type="checkbox" id="compare"> Andere Kurve gestrichelt einblenden</label></div>
+      <div class="meter-row">
+        <div class="meter"><div class="meter-label">Spannung an den Bürsten</div><strong id="voltageValue">0,00</strong> <span class="unit">· Û</span><p id="voltageNote">Nulldurchgang</p></div>
+        <div class="meter"><div class="meter-label">Magnetischer Fluss durch die Spule</div><strong class="smallvalue" id="fluxValue">+1,00 · Φ<sub>max</sub></strong><p id="fluxNote">Fluss momentan maximal</p></div>
+      </div>
+      <p class="detail" id="liveExplanation" aria-live="polite"><strong>0°:</strong> Der magnetische Fluss ist am größten. Er verändert sich in diesem Moment nicht: Es wird keine Spannung induziert.</p>
+    </section>
+  </div>
+  <section class="below teachgrid" aria-label="Drei Ursachen im Überblick">
+    <div class="panel concept"><h3>① Die Spule dreht sich</h3><p>Ihr Winkel zum Magnetfeld verändert sich. Dadurch ändert sich der <strong>magnetische Fluss</strong> durch ihre Fläche.</p><span class="formula">Φ = Φ<sub>max</sub> · cos θ</span><div class="sub">Bei 0° maximal, bei 90° null, bei 180° minimal.</div></div>
+    <div class="panel concept"><h3>② Spannung wird induziert</h3><p>Die Spannung hängt davon ab, <strong>wie schnell</strong> sich der Fluss ändert – nicht davon, wie groß er ist.</p><span class="formula">u = Û · sin θ</span><div class="sub">Vorzeichenwahl für die dargestellte Drehrichtung und Bürsten.</div></div>
+    <div class="panel concept"><h3>③ Der Kontakt entscheidet</h3><p id="contactShort"><strong>Schleifringe:</strong> Jede Spulenseite bleibt mit derselben Bürste verbunden. Die Polung wechselt alle 180°.</p><span class="formula" id="outputFormula">u<sub>außen</sub> = Û · sin θ</span><div class="sub" id="outputShort">Positive und negative Halbwellen.</div></div>
+  </section>
+  <div class="toolrow"><button type="button" class="tool main" id="boardOpen">▤ Tafelbild: Wechselspannung und Gleichspannung</button><button type="button" class="tool" id="contactsOpen">◎ Schleifringe / Kommutator vergrößern</button></div>
+  <section class="panel task"><h3>Prüffrage für die Klasse</h3><p>Bei 270° ist die Spannung <em>in der Spule</em> negativ. Was zeigen die Bürsten mit Kommutator?</p><div class="answer-row"><button class="answer" data-answer="0">−Û</button><button class="answer" data-answer="1">0 V</button><button class="answer" data-answer="2">+Û</button></div><div class="feedback" id="quizFeedback" aria-live="polite"></div></section>
+  <p class="status">Modellannahme: eine Spule, gleichmäßige Drehung, gleichförmiges Magnetfeld und normierte Spannung. Die Kurvenhöhe bleibt beim Abspielen bewusst gleich; dargestellt wird die Winkelabhängigkeit, nicht eine Veränderung der Drehzahl.</p>
+</main>
+<div class="overlay" id="boardOverlay" role="dialog" aria-modal="true" aria-labelledby="boardHeading" aria-hidden="true">
+  <div class="dialog"><header><div><h2 id="boardHeading">Tafelbild · Wechselspannung und Gleichspannung</h2><p>Die gleiche Spule erzeugt zunächst eine sinusförmig wechselnde Spannung. Erst der Kontakt verändert das Ausgangssignal.</p></div><button class="close" data-close="boardOverlay" aria-label="Tafelbild schließen">×</button></header>
+    <div class="board-grid">
+      <div class="board-box"><h3>Schleifringe → Wechselspannung</h3><svg id="boardSlipGraph" class="mini-graph" viewBox="0 0 480 215" role="img" aria-label="Sinusförmige positive und negative Halbwelle"></svg><p><strong>Verbindung:</strong> Die zwei Spulenenden bleiben mit denselben beiden Bürsten verbunden.</p><p><strong>Folge:</strong> Die Spannung ist abwechselnd positiv und negativ. Die äußere Polung wechselt nach jeder halben Umdrehung.</p><p class="formula">u = Û · sin θ</p></div>
+      <div class="board-box"><h3>Kommutator → pulsierende Gleichspannung</h3><svg id="boardCommGraph" class="mini-graph" viewBox="0 0 480 215" role="img" aria-label="Zwei positive gleichgerichtete Sinushalbwellen"></svg><p><strong>Verbindung:</strong> Zwei getrennte Halbringe vertauschen den Kontakt zu den Bürsten bei jedem Nulldurchgang.</p><p><strong>Folge:</strong> Die negative Halbwelle wird nach oben umgekehrt. Die äußere Polung bleibt gleich, die Spannung schwankt jedoch.</p><p class="formula">u = Û · |sin θ|</p></div>
+    </div><div class="chalk"><p><strong>Merksatz:</strong> Die Spule liefert in beiden Fällen eine Wechselspannung. Schleifringe geben sie unverändert nach außen weiter. Der Kommutator kehrt die Anschlüsse nach jeder halben Umdrehung um und erzeugt dadurch <strong>pulsierende Gleichspannung</strong>.</p><p class="keynote">Pulsierende Gleichspannung ist keine konstante Gleichspannung. Sie fällt bei 0°, 180° und 360° auf null.</p></div><div class="board-footer"><button class="tool" data-close="boardOverlay">Tafelbild schließen</button></div>
+  </div>
+</div>
+<div class="overlay" id="contactsOverlay" role="dialog" aria-modal="true" aria-labelledby="contactsHeading" aria-hidden="true">
+  <div class="dialog"><header><div><h2 id="contactsHeading">Kontakte unter der Lupe</h2><p>Die Bürsten stehen still. Nur die mit der Spule verbundenen Metallteile drehen sich.</p></div><button class="close" data-close="contactsOverlay" aria-label="Vergleich schließen">×</button></header>
+    <div class="comparison">
+      <div><h3>Schleifringe · zwei geschlossene Ringe</h3><svg class="contact-svg" viewBox="0 0 470 270" role="img" aria-label="Zwei durchgehende Schleifringe mit je einer feststehenden Bürste">
+        <rect x="0" y="0" width="470" height="270" rx="12" fill="#f6fbff"/><g fill="none" stroke="#ce8835" stroke-width="16"><ellipse cx="146" cy="125" rx="57" ry="62"/><ellipse cx="323" cy="125" rx="57" ry="62"/></g>
+        <g stroke="#34495a" stroke-width="19" stroke-linecap="round"><line x1="26" y1="125" x2="94" y2="125"/><line x1="376" y1="125" x2="444" y2="125"/></g>
+        <g fill="#173c5b" font-size="18" font-weight="800" text-anchor="middle"><text x="146" y="129">Ring A</text><text x="323" y="129">Ring B</text><text x="235" y="31">Zwei getrennte Vollringe</text><text x="64" y="170">Bürste</text><text x="410" y="170">Bürste</text></g>
+        <path d="M146 63 L146 40 L235 40 M323 63 L323 40 L235 40" stroke="#b1722d" stroke-width="3" stroke-dasharray="4 5" fill="none"/>
+        <text x="235" y="242" text-anchor="middle" font-size="17" fill="#506d82">A und B werden nie vertauscht.</text>
+      </svg><p>Jeder Ring gehört dauerhaft zu einem Ende der Spule. Deshalb kann an Bürste 1 erst „+“, dann „−“ anliegen.</p></div>
+      <div><h3>Kommutator · ein geteilter Ring</h3><svg class="contact-svg" viewBox="0 0 470 270" role="img" aria-label="Zwei gegeneinander isolierte rotierende Halbringe mit feststehenden Bürsten">
+        <rect x="0" y="0" width="470" height="270" rx="12" fill="#f6fbff"/><g id="zoomCommArcs"></g>
+        <g stroke="#34495a" stroke-width="20" stroke-linecap="round"><line x1="70" y1="125" x2="148" y2="125"/><line x1="322" y1="125" x2="400" y2="125"/></g>
+        <text x="235" y="29" font-size="18" font-weight="800" text-anchor="middle" fill="#173c5b">Zwei gegeneinander isolierte Hälften</text><g font-size="18" fill="#173c5b" font-weight="750" text-anchor="middle"><text x="65" y="164">Bürste 1</text><text x="405" y="164">Bürste 2</text></g><text x="235" y="242" text-anchor="middle" font-size="17" fill="#506d82">Die Kontaktzuordnung wechselt alle 180°.</text>
+      </svg><p>Nach einer halben Umdrehung berührt jede Bürste die andere Ringhälfte. Gerade dann kehrt sich auch das Vorzeichen der Spulenspannung um.</p></div>
+    </div>
+    <div class="steps"><p><strong>Bei 90°:</strong> Spulenspannung +Û, außen ebenfalls +Û.</p><p><strong>Bei 270°:</strong> Spulenspannung −Û. Durch den Kommutator kommen außen wieder +Û an.</p><p class="fineprint">An den Umschaltpunkten (0°, 180°, …) ist die ideale induzierte Spannung null. Tatsächliche Kommutatoren haben Kontakt- und Umschalteffekte; diese sind im Schulmodell nicht dargestellt.</p></div>
+    <div class="board-footer"><button class="tool" data-close="contactsOverlay">Vergrößerung schließen</button></div>
+  </div>
+</div>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const rad = deg => deg * Math.PI / 180;
+  const roundZero = n => Math.abs(n) < 0.0000001 ? 0 : n;
+  const fmt = n => (roundZero(n) >= 0 ? '+' : '−') + Math.abs(roundZero(n)).toFixed(2).replace('.', ',');
+  let angle = 0, mode = 'slip', running = false, previousFrame = null, animationId = null;
+  const W = {left:66,right:733,top:30,bottom:304,zero:167,amp:117};
+  const xAt = a => W.left + a / 720 * (W.right - W.left);
+  const yAt = v => W.zero - v * W.amp;
+  const waveValue = (a,m) => {const v = Math.sin(rad(a)); return m === 'comm' ? Math.abs(v) : v;};
+  const pathFor = (m, from=0, to=720, step=2) => {
+    let p = '';for(let a=from; a<=to; a+=step) p += `${p?' L':'M'}${xAt(a).toFixed(2)} ${yAt(waveValue(a,m)).toFixed(2)}`;
+    if(to>from && (to-from)%step !== 0) p += ` L${xAt(to).toFixed(2)} ${yAt(waveValue(to,m)).toFixed(2)}`;
+    return p;
+  };
+  function svgEl(name,attrs,parent){const e=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.appendChild(e);return e;}
+  function drawGrid(){let g=$('gridLines');for(let j=-1;j<=1;j+=.5){const y=yAt(j);svgEl('line',{x1:W.left,y1:y,x2:W.right,y2:y,stroke:j===0?'#687f91':'#d9e6ef','stroke-width':j===0?2:1.4,'stroke-dasharray':j===0?'':'5 6'},g);svgEl('text',{x:54,y:y+5,'text-anchor':'end','font-size':17,fill:'#405e75','font-weight':j===0?800:500},g).textContent=j===0?'0':j.toLocaleString('de-DE',{maximumFractionDigits:1});}
+    for(let a=0;a<=720;a+=90){const x=xAt(a);svgEl('line',{x1:x,y1:W.top,x2:x,y2:W.bottom,stroke:a%180===0?'#cbdce8':'#dfeaf1','stroke-dasharray':'4 6'},g);svgEl('text',{x,y:325,'text-anchor':'middle','font-size':16,fill:'#496780','font-weight':a%180===0?750:500},g).textContent=a+'°';}
+    svgEl('line',{x1:W.left,y1:W.top,x2:W.left,y2:W.bottom,stroke:'#627b8e','stroke-width':2},g);
+  }
+  function arcPath(cx,cy,r,start,end,step=3){let d='';for(let a=start;a<=end;a+=step){d+=`${d?' L':'M'}${(cx+r*Math.cos(rad(a))).toFixed(2)} ${(cy+r*Math.sin(rad(a))).toFixed(2)}`;}d+=` L${(cx+r*Math.cos(rad(end))).toFixed(2)} ${(cy+r*Math.sin(rad(end))).toFixed(2)}`;return d;}
+  function renderCommArcs(){const main=$('commArcRotor'),zoom=$('zoomCommArcs');main.textContent='';zoom.textContent='';
+    for(let k=0;k<2;k++){
+      let start=angle + 5 + k*180, end=angle + 175+k*180;
+      svgEl('path',{d:arcPath(320,397,36,start,end,3),fill:'none',stroke:k?'#d38631':'#187bb1','stroke-width':16,'stroke-linecap':'butt'},main);
+      svgEl('path',{d:arcPath(235,125,81,start,end,3),fill:'none',stroke:k?'#d38631':'#187bb1','stroke-width':24,'stroke-linecap':'butt'},zoom);
+    }
+    svgEl('circle',{cx:320,cy:397,r:15,fill:'#d5e1e9'},main);
+    svgEl('circle',{cx:235,cy:125,r:29,fill:'#e2eef6',stroke:'#cedee8','stroke-width':2},zoom);
+    svgEl('text',{x:235,y:132,'text-anchor':'middle','font-size':18,'font-weight':850,fill:'#3d5e74'},zoom).textContent=Math.round(angle%360)+'°';
+  }
+  function updateModel(){const a=rad(angle%360), c=Math.cos(a),s=Math.sin(a),cx=320,top=182,bottom=311;
+    const A={x:cx-86*c,y:top+24*s}, B={x:cx+86*c,y:top-24*s};
+    const Ab={x:A.x,y:bottom+24*s},Bb={x:B.x,y:bottom-24*s};
+    $('coilPath').setAttribute('d',`M${Ab.x.toFixed(1)} ${Ab.y.toFixed(1)} L${A.x.toFixed(1)} ${A.y.toFixed(1)} L${B.x.toFixed(1)} ${B.y.toFixed(1)} L${Bb.x.toFixed(1)} ${Bb.y.toFixed(1)}`);
+    $('coilLeadA').setAttribute('d',`M${Ab.x.toFixed(1)} ${Ab.y.toFixed(1)} L291 361 L291 381`);
+    $('coilLeadB').setAttribute('d',`M${Bb.x.toFixed(1)} ${Bb.y.toFixed(1)} L349 361 L349 381`);
+    $('dotA').setAttribute('cx',Ab.x);$('dotA').setAttribute('cy',Ab.y);$('dotB').setAttribute('cx',Bb.x);$('dotB').setAttribute('cy',Bb.y);
+    $('labelA').setAttribute('x',A.x- (c>=0?23:-23));$('labelA').setAttribute('y',(A.y+Ab.y)/2);
+    $('labelB').setAttribute('x',B.x+ (c>=0?23:-23));$('labelB').setAttribute('y',(B.y+Bb.y)/2);
+    const needle=$('dialNeedle');needle.setAttribute('x2',320+35*Math.sin(a));needle.setAttribute('y2',62-35*Math.cos(a));
+    $('slipModel').style.display=mode==='slip'?'':'none';$('commModel').style.display=mode==='comm'?'':'none';renderCommArcs();
+  }
+  function explanation(a){const local=(a%360+360)%360;const near=(a,t)=>Math.abs(a-t)<.55;
+    const s=roundZero(Math.sin(rad(local)));
+    let text;
+    if(near(local,0)||near(local,180)||near(local,360)) text = 'Der magnetische Fluss ist in diesem Moment maximal oder minimal. Seine Änderung ist gerade null: Es entsteht keine Spannung.';
+    else if(near(local,90)) text = 'Der magnetische Fluss ist null, ändert sich aber am schnellsten: Die induzierte Spulenspannung erreicht ihren positiven Höchstwert.';
+    else if(near(local,270)) text = 'Der magnetische Fluss ändert sich am schnellsten in umgekehrter Richtung: Die induzierte Spulenspannung beträgt −Û.';
+    else if(local<90)text='Der Fluss durch die Spule nimmt ab. Seine Änderung wird schneller, daher steigt die positive Spannung.';
+    else if(local<180)text='Der Fluss nimmt weiter ab, ändert sich aber immer langsamer. Die positive Spannung geht gegen null.';
+    else if(local<270)text='Der Fluss nimmt wieder zu. Die Änderungsrichtung hat gewechselt: Die Spulenspannung ist negativ.';
+    else text='Der Fluss nimmt weiter zu, seine Änderung wird aber langsamer. Die negative Spulenspannung geht gegen null.';
+    if(mode==='comm' && Math.abs(s)>.015){text+=' Der Kommutator '+(s<0?'vertauscht jetzt die Bürstenkontakte: außen wird die negative Halbwelle positiv.':'leitet diese positive Halbwelle mit unveränderter Polung weiter.');}
+    if(mode==='slip' && s<-.015)text+=' Mit Schleifringen erscheint diese negative Halbwelle auch an den Bürsten.';
+    return text;
+  }
+  function updateGraph(){const color=mode==='slip'?'#1675c5':'#c97b11',v=waveValue(angle,mode),flux=Math.cos(rad(angle));
+    $('fullWave').setAttribute('d',pathFor(mode));$('fullWave').setAttribute('stroke',color);$('traceWave').setAttribute('d',angle===0?'':pathFor(mode,0,angle,2));$('traceWave').setAttribute('stroke',color);
+    $('otherWave').setAttribute('d',pathFor(mode==='slip'?'comm':'slip'));
+    const x=xAt(angle),y=yAt(v);$('markerLine').setAttribute('x1',x);$('markerLine').setAttribute('x2',x);$('markerPoint').setAttribute('cx',x);$('markerPoint').setAttribute('cy',y);
+    $('markLabelBg').setAttribute('x',Math.max(70,Math.min(612,x+12)));$('markLabel').setAttribute('x',Math.max(80,Math.min(622,x+22)));$('markLabel').textContent='θ = '+Math.round(angle)+'°';
+    $('voltageValue').textContent=fmt(v);$('voltageValue').style.color=mode==='slip'?'#116da9':'#a7660b';
+    $('voltageNote').textContent=Math.abs(v)<.008?'Nulldurchgang':mode==='comm'?'Polung der Bürsten bleibt gleich':v>0?'Positive Halbwelle':'Negative Halbwelle';
+    $('fluxValue').innerHTML=fmt(flux)+' · Φ<sub>max</sub>';
+    $('fluxNote').textContent=Math.abs(flux)<.008?'Fluss gerade null':Math.abs(flux)>.997?'Fluss am größten oder kleinsten':'Fluss ändert sich';
+    $('liveExplanation').innerHTML='<strong>'+Math.round(angle)+'°:</strong> '+explanation(angle);
+  }
+  function syncUI(){
+    const isSlip=mode==='slip';$('modeSlip').setAttribute('aria-pressed',String(isSlip));$('modeComm').setAttribute('aria-pressed',String(!isSlip));
+    $('typeChip').textContent=isSlip?'Wechselspannung':'Pulsierende Gleichspannung';$('typeChip').style.background=isSlip?'#e5f2fd':'#fff0d8';$('typeChip').style.color=isSlip?'#153957':'#7c4a08';
+    $('angleChip').textContent=Math.round(angle)+'°';$('angleRange').value=String(Math.round(angle));$('angleReadout').textContent=Math.round(angle)+'° von 720°';
+    $('legendName').textContent=isSlip?'Sinuskurve':'Gleichgerichtete Sinuskurve';$('legendSwatch').style.background=isSlip?'#1675c5':'#c97b11';$('otherWave').style.opacity=$('compare').checked?'.55':'0';
+    $('contactShort').innerHTML=isSlip?'<strong>Schleifringe:</strong> Jedes Spulenende bleibt mit derselben Bürste verbunden. Die Polung wechselt alle 180°.':'<strong>Kommutator:</strong> Geteilte Halbringe wechseln die Zuordnung zu den Bürsten alle 180°. Die Polung außen bleibt gleich.';
+    $('outputFormula').innerHTML=isSlip?'u<sub>außen</sub> = Û · sin θ':'u<sub>außen</sub> = Û · |sin θ|';
+    $('outputShort').textContent=isSlip?'Positive und negative Halbwellen.':'Nur positive Halbwellen, aber keine konstante Spannung.';
+    document.querySelectorAll('[data-angle]').forEach(el=>el.setAttribute('aria-pressed',String(Math.abs(Number(el.dataset.angle)-angle)<.5)));
+    updateModel();updateGraph();
+  }
+  function setAngle(v){angle=Math.max(0,Math.min(720,Number(v)));syncUI();}
+  function stop(){running=false;previousFrame=null;if(animationId!==null)cancelAnimationFrame(animationId);animationId=null;$('playPause').textContent='▶ Start';}
+  function tick(now){if(!running)return;if(previousFrame!==null){const elapsed=Math.min(now-previousFrame,150);angle+=elapsed*.077;if(angle>720)angle-=720;syncUI();}previousFrame=now;animationId=requestAnimationFrame(tick);}
+  $('playPause').addEventListener('click',()=>{if(running){stop();return;}if(angle>=720)angle=0;running=true;previousFrame=null;$('playPause').textContent='Ⅱ Pause';animationId=requestAnimationFrame(tick);});
+  $('reset').addEventListener('click',()=>{stop();setAngle(0);});
+  $('forward15').addEventListener('click',()=>{stop();setAngle(angle>=720?15:Math.min(720,Math.round(angle/15)*15+15));});
+  $('back15').addEventListener('click',()=>{stop();setAngle(Math.max(0,Math.ceil(angle/15)*15-15));});
+  $('angleRange').addEventListener('input',e=>{stop();setAngle(e.target.value);});
+  document.querySelectorAll('[data-angle]').forEach(b=>b.addEventListener('click',()=>{stop();setAngle(Number(b.dataset.angle));}));
+  $('modeSlip').addEventListener('click',()=>{mode='slip';syncUI();});$('modeComm').addEventListener('click',()=>{mode='comm';syncUI();});
+  $('compare').addEventListener('change',syncUI);
+  document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-answer]').forEach(x=>x.classList.remove('correct','wrong'));const ok=b.dataset.answer==='2';b.classList.add(ok?'correct':'wrong');$('quizFeedback').textContent=ok?'Richtig. Der Kommutator richtet die negative Halbwelle gleich: außen +Û.':'Noch nicht. Die Spulenspannung ist −Û; der Kommutator vertauscht genau dann die Anschlüsse.';$('quizFeedback').style.color=ok?'#087e53':'#a23e24';}));
+  function miniBoard(id,m){const g=$(id);g.textContent='';const y0=110,amp=65,left=35,right=457,scale=a=>left+a/360*(right-left),py=v=>y0-v*amp;
+    for(let a=0;a<=360;a+=90){svgEl('line',{x1:scale(a),y1:25,x2:scale(a),y2:183,stroke:'#d5e3ed','stroke-dasharray':'4 4'},g);svgEl('text',{x:scale(a),y:205,'text-anchor':'middle',fill:'#496a7e','font-size':15},g).textContent=a+'°';}
+    for(let n of [-1,0,1]){svgEl('line',{x1:left,y1:py(n),x2:right,y2:py(n),stroke:n===0?'#8498a9':'#dae6ee','stroke-width':n===0?2:1},g);svgEl('text',{x:26,y:py(n)+5,'text-anchor':'end',fill:'#496a7e','font-size':15},g).textContent=n===0?'0':(n>0?'+1':'−1');}
+    let d='';for(let a=0;a<=360;a+=2)d+=`${d?' L':'M'}${scale(a).toFixed(1)} ${py(waveValue(a,m)).toFixed(1)}`;
+    svgEl('path',{d,fill:'none',stroke:m==='slip'?'#1675c5':'#c97b11','stroke-width':5,'stroke-linecap':'round'},g);
+    svgEl('text',{x:14,y:18,fill:'#345773','font-size':15,'font-weight':800},g).textContent='u/Û';
+  }
+  let lastFocus=null;
+  function toggleOverlay(id,open){const el=$(id);if(open){stop();lastFocus=document.activeElement;el.classList.add('show');el.setAttribute('aria-hidden','false');el.querySelector('.close').focus();}else{el.classList.remove('show');el.setAttribute('aria-hidden','true');if(lastFocus&&lastFocus.focus)lastFocus.focus();}}
+  $('boardOpen').addEventListener('click',()=>toggleOverlay('boardOverlay',true));$('contactsOpen').addEventListener('click',()=>toggleOverlay('contactsOverlay',true));
+  document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>toggleOverlay(b.dataset.close,false)));
+  for(const id of ['boardOverlay','contactsOverlay'])$(id).addEventListener('click',e=>{if(e.target===$(id))toggleOverlay(id,false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const id of ['boardOverlay','contactsOverlay'])if($(id).classList.contains('show'))toggleOverlay(id,false);}});
+  drawGrid();miniBoard('boardSlipGraph','slip');miniBoard('boardCommGraph','comm');syncUI();
+})();
+</script>
+</body>
+</html>

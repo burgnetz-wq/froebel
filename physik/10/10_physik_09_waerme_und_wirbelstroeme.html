@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warum werden elektrische Geräte warm?</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f5f4ef;color:#192823;font:clamp(18px,2.2vw,30px)/1.55 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:1.2rem clamp(1rem,4vw,3rem) 3rem}
+h1,h2{line-height:1.18} h1{font-size:2em;margin:.3em 0 .5em} h2{font-size:1.2em;margin:1.5em 0 .4em} p{margin:.5em 0 1em}
+.controls{position:sticky;top:0;background:#f5f4ef;padding:.6em 0;border-bottom:1px solid #b4c6bb} button{font:inherit;font-size:.75em;padding:.45em .85em;border:2px solid #225e48;border-radius:.4em;background:white;color:#174432;margin-right:.3em}
+button:first-child{background:#225e48;color:white} button:disabled{opacity:.55} button:focus-visible{outline:3px solid #a34613;outline-offset:3px} #status{font-size:.72em;margin:0} #status:empty{display:none}
+.question{padding:.8em 1em;background:#e4eee7;border-left:4px solid #225e48}
+@media print{.controls{display:none}body{background:white;font-size:12pt}main{padding:0}}
+</style>
+<main>
+<p>Physik · Klasse 10</p>
+<div class="controls">
+<button id="play" type="button">Vorlesen</button>
+<button id="stop" type="button" disabled>Stopp</button>
+<p id="status" role="status"></p>
+</div>
+<article id="text">
+<h1>Warum werden elektrische Geräte warm?</h1>
+<p>Der Toaster bräunt dein Brot. Das Ladegerät wird warm, während dein Handy lädt. Beim Toaster ist die Wärme der Zweck. Beim Ladegerät entsteht sie nebenbei.</p>
+<h2>Im Toaster glüht ein Heizdraht</h2>
+<p>Der Heizdraht besteht häufig aus <strong>Nichrom</strong>, einer Legierung aus Nickel und Chrom. Dieses Material hat bei gleicher Länge und Dicke einen höheren elektrischen Widerstand als Kupfer und hält hohe Temperaturen aus. Fließt Strom, stoßen die Elektronen im Draht mit dem Metallgitter zusammen und geben Energie ab. Das Gitter schwingt stärker, der Draht wird heiß und strahlt Wärme auf das Brot ab.</p>
+<h2>Auch der Kupferdraht einer Spule wird warm</h2>
+<p>Die Wicklungen eines Transformators bestehen meist aus Kupferdraht. Kupfer leitet gut, hat aber immer noch einen kleinen Widerstand. Fließt Strom durch die Wicklungen, geben die Elektronen auch hier Energie an das Metallgitter ab. Bei gleichem Widerstand wird im Draht pro Sekunde viermal so viel Wärme erzeugt, wenn sich die Stromstärke verdoppelt.</p>
+<h2>Wirbelströme erwärmen den Eisenkern</h2>
+<p>Der Wechselstrom in der Spule erzeugt ein Magnetfeld, das sich ständig ändert. Dieses Feld treibt auch im leitfähigen Eisenkern elektrische Ströme an. Sie fließen in geschlossenen Schleifen im Metall. Darum heißen sie <strong>Wirbelströme</strong>. Weil Eisen einen elektrischen Widerstand hat, erwärmen diese Ströme den Kern.</p>
+<p>Viele Transformatorkerne bestehen deshalb aus dünnen Eisenblechen, die gegeneinander isoliert sind. An den Isolierschichten können die Ströme kaum von einem Blech ins nächste fließen. So werden große Stromschleifen unterbrochen und der Kern erwärmt sich weniger. Auch das ständige Ummagnetisieren des Kerns erzeugt Wärme.</p>
+<h2>Beim Induktionsherd sind Wirbelströme erwünscht</h2>
+<p>Unter der Glasplatte sitzt eine Spule. Ihr wechselndes Magnetfeld erzeugt Wirbelströme im Boden eines geeigneten Topfes. Der Topfboden wird heiß und gibt die Wärme an das Essen ab.</p>
+<div class="question"><h2>Denkfrage</h2><p>Wo entsteht die Wärme im Toaster, im Transformator und beim Induktionsherd? Bei welchen Geräten ist sie erwünscht?</p></div>
+</article>
+</main>
+<script>
+const play = document.querySelector('#play');
+const stop = document.querySelector('#stop');
+const status = document.querySelector('#status');
+const synth = window.speechSynthesis;
+let current;
+function reset(message = '') {
+  current = undefined;
+  play.disabled = false;
+  stop.disabled = true;
+  status.textContent = message;
+}
+if (!synth || !window.SpeechSynthesisUtterance) {
+  play.disabled = true;
+  status.textContent = 'Dieser Browser unterstützt die Vorlesefunktion nicht.';
+} else {
+  play.addEventListener('click', () => {
+    const parts = [...document.querySelectorAll('#text h1, #text h2, #text p')];
+    const voices = synth.getVoices().filter(voice => /^de(?:[-_]|$)/i.test(voice.lang));
+    const voice = voices.find(voice => voice.localService) || voices[0];
+    play.disabled = true;
+    stop.disabled = false;
+    status.textContent = 'Der Text wird vorgelesen.';
+    function speak(index) {
+      if (index === parts.length) {
+        reset();
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(parts[index].textContent.trim());
+      utterance.lang = 'de-DE';
+      if (voice) utterance.voice = voice;
+      utterance.rate = 0.92;
+      utterance.onend = () => { if (current === utterance) speak(index + 1); };
+      utterance.onerror = () => {
+        if (current === utterance) reset('Vorlesen konnte nicht gestartet oder fortgesetzt werden. Prüfe die deutsche Sprachausgabe im Browser.');
+      };
+      current = utterance;
+      synth.speak(utterance);
+    }
+    speak(0);
+  });
+  stop.addEventListener('click', () => {
+    reset('Vorlesen gestoppt.');
+    synth.cancel();
+  });
+  window.addEventListener('pagehide', () => { if (current) synth.cancel(); });
+}
+</script>
+</html>
