@@ -19,10 +19,19 @@ small{font-size:.9rem;color:#65534b}.feedback{min-height:1.55em;margin:.25rem 0 
 .map{display:grid;grid-template-columns:1fr .46fr 1fr;gap:.65rem 1rem;align-items:center;margin:.85rem 0}.node{position:relative;background:#f5e6d4;padding:.5rem .8rem;border-radius:.5rem}.node label{margin:0 0 .25rem}.node:nth-of-type(even){grid-column:3}.node:nth-of-type(odd){grid-column:1}.node::after{content:"";position:absolute;top:50%;width:1rem;border-top:2px solid #b9907e}.node:nth-of-type(odd)::after{left:100%}.node:nth-of-type(even)::after{right:100%}.hub{grid-area:1/2/4/3;text-align:center;background:#612d27;color:#fff4df;padding:1rem 0;border-radius:4rem;font-size:1.5rem}.node span{display:block;margin-top:.25rem;font-size:.88rem}.node .feedback{margin-bottom:0}
 .cloze{display:grid;gap:.65rem;padding:0;list-style:none}.cloze input{width:10rem;max-width:100%}details{margin:.7rem 0}summary{cursor:pointer;color:#612d27}
 @media(max-width:700px){.columns{display:block}.map{grid-template-columns:1fr 1fr}.hub{grid-area:1/1/2/3}.node:nth-of-type(even){grid-column:2}.node::after{display:none}}@media(max-width:410px){.map{grid-template-columns:1fr}.hub{grid-area:1/1/2/2}.node:nth-of-type(even){grid-column:1}}
-.station-photo{margin:1rem 0 0}.station-photo img,.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#f5e6d4;border-radius:.45rem}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem;margin-top:1rem}.gallery figure{margin:0}.station-photo figcaption,.gallery figcaption{padding:.35rem 0;font-weight:650}#photoPractice select{font:inherit;max-width:100%;margin:0 .4rem .4rem 0;padding:.4rem;border:1px solid #ad8275;border-radius:.35rem;background:#fff;color:#332722}#photoPractice h3{margin:1rem 0 .35rem}#photoPractice textarea{display:block}.lesson-nav a{color:#612d27;font-weight:650}.sentence-check{background:#f5e6d4;padding:.7rem 1rem;margin:.75rem 0;border-radius:.45rem}.sentence-check ul{margin:.25rem 0;padding-left:1.35rem}#stops button:nth-child(1){--station:#76372c;--tint:#f6ddd5}#stops button:nth-child(2){--station:#39624c;--tint:#dcece0}#stops button:nth-child(3){--station:#305a80;--tint:#dcebf7}#stops button:nth-child(4){--station:#75486d;--tint:#efdfed}#stops button:nth-child(5){--station:#805619;--tint:#faebc9}#stops button:nth-child(6){--station:#486263;--tint:#dceced}
-#stops button{color:var(--station);background:var(--tint);border-color:var(--station)}#stops button[aria-pressed=true]{color:white;background:var(--station);text-decoration:underline;text-underline-offset:.2em}
+.station-photo{margin:1rem 0 0}.station-photo img,.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#f5e6d4;border-radius:.45rem}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem;margin-top:1rem}.gallery figure{margin:0}.station-photo figcaption,.gallery figcaption{padding:.35rem 0;font-weight:650}#photoPractice select{font:inherit;max-width:100%;margin:0 .4rem .4rem 0;padding:.4rem;border:1px solid #ad8275;border-radius:.35rem;background:#fff;color:#332722}#photoPractice h3{margin:1rem 0 .35rem}#photoPractice textarea{display:block}.lesson-nav a{color:#612d27;font-weight:650}.sentence-check{background:#f5e6d4;padding:.7rem 1rem;margin:.75rem 0;border-radius:.45rem}.sentence-check ul{margin:.25rem 0;padding-left:1.35rem}.station-nav button:nth-child(1){--station:#76372c;--tint:#f6ddd5}.station-nav button:nth-child(2){--station:#39624c;--tint:#dcece0}.station-nav button:nth-child(3){--station:#305a80;--tint:#dcebf7}.station-nav button:nth-child(4){--station:#75486d;--tint:#efdfed}.station-nav button:nth-child(5){--station:#805619;--tint:#faebc9}.station-nav button:nth-child(6){--station:#486263;--tint:#dceced}
+.station-nav button{color:var(--station);background:var(--tint);border-color:var(--station)}.station-nav button[aria-pressed=true]{color:white;background:var(--station);text-decoration:underline;text-underline-offset:.2em}
 .station-tempo{align-items:center;margin-top:.7rem}.station-tempo output{min-width:3.4rem;text-align:center;font-weight:650}.station-tempo button:disabled{opacity:.55;cursor:default}
-.translation{margin:.45rem 0 .7rem}.translation summary{display:inline-block;border:1px solid #ad8275;border-radius:.4rem;padding:.28rem .6rem;font-size:.92rem}.translation[open] p{padding:.45rem .65rem;background:#f5e6d4;border-radius:.35rem}</style>
+.translation{margin:.45rem 0 .7rem}.translation summary{display:inline-block;border:1px solid #ad8275;border-radius:.4rem;padding:.28rem .6rem;font-size:.92rem}.translation[open] p{padding:.45rem .65rem;background:#f5e6d4;border-radius:.35rem}#translationDialog{width:min(36rem,calc(100% - 2rem));border:1px solid #ad8275;border-radius:.75rem;padding:1.35rem;background:#fffaf0;color:#332722}#translationDialog::backdrop{background:#33272299}body[data-tappa="1"]{--page:#fbede7;--active:#76372c;--active-soft:#f6ddd5}
+body[data-tappa="2"]{--page:#eef6ef;--active:#39624c;--active-soft:#dcece0}
+body[data-tappa="3"]{--page:#edf5fb;--active:#305a80;--active-soft:#dcebf7}
+body[data-tappa="4"]{--page:#f8eef7;--active:#75486d;--active-soft:#efdfed}
+body[data-tappa="5"]{--page:#fff6e3;--active:#805619;--active-soft:#faebc9}
+body[data-tappa="6"]{--page:#edf5f4;--active:#486263;--active-soft:#dceced}
+body{background:var(--page,#f8f2e7)}body>header{background:var(--active,#612d27);border-bottom-color:var(--active-soft,#d38b57)}
+#guidePanel{border-color:var(--active,#612d27)}#guideTitle{color:var(--active,#612d27)}#guide{background:var(--active-soft,#f5e6d4);border-left-color:var(--active,#d38b57)}
+#stopsBelow{border-top:1px solid #d8c6b5;padding-top:.85rem}
+</style>
 <header><h1 lang="it">A spasso per Roma</h1><p>Ein Stadtrundgang auf Italienisch</p></header>
 <main>
 <section aria-labelledby="welcomeTitle">
@@ -38,13 +47,13 @@ small{font-size:.9rem;color:#65534b}.feedback{min-height:1.55em;margin:.25rem 0 
 <p><a href="https://www.youtube.com/watch?v=kZm0CeFKb3M" target="_blank" rel="noopener noreferrer">Lied auf YouTube öffnen</a> <small>Für das Lied brauchst du Internet.</small></p>
 </section>
 
-<p class="lesson-nav"><a href="#photoPractice">Bildaufgaben starten</a></p><nav id="stops" aria-label="Stationen"></nav>
+<p class="lesson-nav"><a href="#photoPractice">Bildaufgaben starten</a></p><nav id="stops" class="station-nav" aria-label="Stationen"></nav>
 <div class="columns">
-<section aria-labelledby="guideTitle"><h2 id="guideTitle" lang="it">La guida · Tappa 1</h2>
+<section id="guidePanel" aria-labelledby="guideTitle"><h2 id="guideTitle" lang="it">La guida · Tappa 1</h2>
 <p>Wähle eine Station. Höre oder lies die Hinweise und trage den italienischen Namen in die Mindmap ein.</p>
 <blockquote id="guide" lang="it" aria-live="polite"></blockquote><details id="guideGerman" class="translation"><summary>Deutsch anzeigen</summary><p lang="de"></p></details><figure id="stationPhoto" class="station-photo" hidden><img id="stationImage" alt=""><figcaption id="stationCaption" lang="it"></figcaption></figure>
 <div class="actions"><button type="button" class="primary" id="listen" lang="it">Ascolta la tappa</button><button type="button" id="stop" lang="it">Ferma</button></div><div class="actions station-tempo" role="group" aria-label="Vorlesetempo der Station"><button type="button" id="slower">Langsamer</button><output id="stationTempo" aria-live="polite">1×</output><button type="button" id="faster">Schneller</button></div>
-<p class="feedback" id="voiceInfo" role="status"></p></section>
+<p class="feedback" id="voiceInfo" role="status"></p><nav id="stopsBelow" class="station-nav" aria-label="Stationen unter dem Reiseführer"></nav></section>
 <section aria-labelledby="questionTitle"><h2 id="questionTitle" lang="it">Fai una domanda</h2>
 <p>Stelle dem Guide auf Italienisch eine eigene Frage zur gewählten Station.</p>
 <form id="questionForm"><label for="question">Deine Frage</label><textarea id="question" lang="it" required placeholder="Dove si trova questo monumento?"></textarea>
@@ -81,6 +90,12 @@ small{font-size:.9rem;color:#65534b}.feedback{min-height:1.55em;margin:.25rem 0 
 <div>
 <h3>1 · Den Ort erkennen</h3><label for="identifyPhoto">Welcher italienische Name passt?</label><select id="identifyPhoto" lang="it"></select>
 <button type="button" id="checkIdentify">Namen prüfen</button><p class="feedback" id="identifyResult" role="status"></p>
+<form id="writePlace" hidden>
+<label for="writtenPlace">Schreibe den italienischen Namen noch einmal.</label>
+<input id="writtenPlace" lang="it" autocomplete="off" spellcheck="false" aria-describedby="writtenPlaceResult">
+<button type="submit">Schreibweise prüfen</button>
+<p class="feedback" id="writtenPlaceResult" role="status"></p>
+</form>
 <h3>2 · Einen Satz ergänzen</h3><p id="pictureGap" lang="it"></p><details id="pictureGapGerman" class="translation"><summary>Deutsch anzeigen</summary><p lang="de"></p></details><label for="gapChoice">Setze das passende Wort ein.</label><select id="gapChoice" lang="it"></select>
 <button type="button" id="checkPictureGap">Lücke prüfen</button><p class="feedback" id="pictureGapResult" role="status"></p>
 </div></div>
@@ -90,6 +105,11 @@ small{font-size:.9rem;color:#65534b}.feedback{min-height:1.55em;margin:.25rem 0 
 <div class="sentence-check"><strong>Prüfe deinen Satz selbst</strong><ol><li>Öffne nach deinem Versuch die Satzhilfe und vergleiche mit dem Modellsatz. Auch andere passende Sätze sind möglich.</li><li>Prüfe: Hat dein Satz ein Verb? Passt das Detail zum Foto?</li><li>Sprich oder schreibe den Satz noch einmal, wenn du etwas ändern möchtest.</li></ol></div><p><strong>Für Fortgeschrittene</strong> Ergänze ein sichtbares Detail, etwa eine Farbe oder die Lage im Bild. Verwende <span lang="it">a destra</span>, <span lang="it">a sinistra</span> oder <span lang="it">sullo sfondo</span>. Stelle danach eine Anschlussfrage, etwa <span lang="it">Che cosa vedi a sinistra?</span></p>
 <p><small>Vergleiche deinen Satz mit dem Modellsatz. Der Zähler zeigt, zu wie vielen Bildern du geschrieben oder die Sprechaufgabe abgehakt hast. Freie Sätze prüfst du selbst mit der Satzhilfe und dem Modellsatz. Deine Eingaben bleiben beim Bildwechsel erhalten, bis du die Seite neu lädst.</small></p>
 </section><section aria-labelledby="galleryTitle"><h2 id="galleryTitle" lang="it">Album di Roma</h2><details id="photoAlbum"><summary>20 Sehenswürdigkeiten mit italienischen Namen ansehen</summary><div id="gallery" class="gallery"></div></details></section>
+<dialog id="translationDialog" aria-labelledby="translationTitle">
+<h2 id="translationTitle">Deutsche Übersetzung</h2>
+<p id="translationText" lang="de"></p>
+<form method="dialog"><button class="primary" autofocus>Schließen</button></form>
+</dialog>
 </main>
 <script>
 const sites = [
@@ -129,8 +149,11 @@ sites.forEach((site,index) => {
  button.textContent = "Tappa " + (index + 1);
  button.lang = "it";
  button.addEventListener("click", () => selectStop(index));
- byId("stops").append(button);
- route.push(button);
+  byId("stops").append(button);
+ const lowerButton = button.cloneNode(true);
+ lowerButton.addEventListener("click", () => selectStop(index));
+ byId("stopsBelow").append(lowerButton);
+ route.push([button, lowerButton]);
  const node = document.createElement("div");
  node.className = "node";
  const id = "site-" + index;
@@ -268,14 +291,14 @@ const lessonGerman = [["Wir stehen vor einem großen Amphitheater. Hier kämpfte
 const picturesGerman = [["Auf dem Foto sehe ich ein großes …","Amphitheater"],["Im Forum Romanum gibt es antike …","Ruinen"],["Der Palatin ist ein … in Rom.","Hügel"],["Das Pantheon hat viele … vor dem Eingang.","Säulen"],["Im Brunnen ist viel …","Wasser"],["Hier gibt es viele …","Stufen"],["In der Mitte des Platzes ist ein …","Brunnen"],["Auf dem Platz steht ein …","Obelisk"],["Die Basilika hat eine große …","Kuppel"],["In der Kapelle sind viele …","Fresken"],["Auf dem Foto sehe ich eine … mit hohen Mauern.","Burg"],["Das ist ein großes weißes …","Denkmal"],["Das Kapitol liegt auf einem …","Hügel"],["Auf dem Foto sehe ich die … der Thermen.","Ruinen"],["Der Circus Maximus war der Ort für … mit Wagen.","Rennen"],["Das Gesicht hat einen großen offenen …","Mund"],["Auf dem Foto sehe ich eine große …","Basilika"],["Santa Maria Maggiore ist eine … in Rom.","Kirche"],["Trastevere ist ein … in Rom.","Stadtviertel"],["Die Villa Borghese ist ein großer …","Park"]];
 function setGerman(id, text) {
  const detail = byId(id);
- detail.open = false;
  detail.querySelector("p").textContent = text;
 }
 
 function selectStop(index) {
  active = index;
  updateStationPhoto();
- route.forEach((button,i) => button.setAttribute("aria-pressed", String(i === index)));
+ document.body.dataset.tappa = String(index + 1);
+ route.forEach((buttons,i) => buttons.forEach(button => button.setAttribute("aria-pressed", String(i === index))));
  byId("guideTitle").textContent = "La guida · Tappa " + (index + 1);
  byId("guide").textContent = sites[index].intro;
  setGerman("guideGerman",lessonGerman[index][0]);
@@ -355,7 +378,7 @@ const picturePrompts = [
  ["Villa Borghese è un grande …","parco","ein Park"]
 ];
 const gapDistractors = [["arco","palazzo"],["statue","fontane"],["strada","piazza"],["finestre","statue"],["sabbia","neve"],["alberi","ponti"],["statua","torre"],["albero","ponte"],["porta","torre"],["ritratti","mosaici"],["palazzo","teatro"],["ponte","palazzo"],["piazza","strada"],["colonne","statue"],["lezioni","mostre"],["mano","porta"],["casa","torre"],["piazza","strada"],["parco","mercato"],["quartiere","palazzo"]];
-const practice = photos.map(()=>({name:"", gap:"", sentence:"", spoken:false, nameChecked:false, gapChecked:false}));
+const practice = photos.map(()=>({name:"", gap:"", sentence:"", spoken:false, nameChecked:false, gapChecked:false, writtenName:"", writingChecked:false}));
 const modelTempo = byId("modelTempo");
 modelTempo.addEventListener("input", () => {
  tempoControl.value = modelTempo.value;
@@ -417,6 +440,7 @@ function showPracticePhoto(index) {
  byId("saidSentence").checked = entry.spoken;
  for (const id of ["identifyResult","pictureGapResult"]) byId(id).textContent = "";
  if(entry.nameChecked) feedback("identifyResult",entry.name===photo.name);
+ showWrittenPlace();
  if(entry.gapChecked) feedback("pictureGapResult",entry.gap===word);
 }
 photoChoice.addEventListener("change",()=>{if(photoChoice.value!=="") showPracticePhoto(Number(photoChoice.value));});
@@ -428,6 +452,7 @@ byId("identifyPhoto").addEventListener("change",event=>{
  entry.nameChecked = false;
  byId("practiceCaption").hidden = true;
  byId("identifyResult").textContent = "";
+ showWrittenPlace();
 });
 byId("gapChoice").addEventListener("change",event=>{
  const entry = practice[currentPhoto];
@@ -442,6 +467,40 @@ byId("checkIdentify").addEventListener("click",()=>{
  byId("practiceCaption").hidden = !correct;
  if(entry.nameChecked) feedback("identifyResult",correct);
  else byId("identifyResult").textContent = "Wähle zuerst einen Namen.";
+ showWrittenPlace();
+});
+function checkWrittenPlace() {
+ const entry = practice[currentPhoto];
+ const correct = nameKey(entry.writtenName) === nameKey(photos[currentPhoto].name);
+ feedback("writtenPlaceResult", correct);
+ if (!correct) byId("writtenPlaceResult").textContent = "Noch nicht ganz. Vergleiche die Schreibweise mit dem Namen unter dem Foto.";
+ byId("writtenPlace").setAttribute("aria-invalid", String(!correct));
+}
+function showWrittenPlace() {
+ const entry = practice[currentPhoto];
+ const canWrite = entry.nameChecked && entry.name === photos[currentPhoto].name;
+ byId("writePlace").hidden = !canWrite;
+ byId("writtenPlace").value = entry.writtenName;
+ byId("writtenPlace").removeAttribute("aria-invalid");
+ byId("writtenPlaceResult").textContent = "";
+ if (canWrite && entry.writingChecked) checkWrittenPlace();
+}
+byId("writtenPlace").addEventListener("input", event => {
+ const entry = practice[currentPhoto];
+ entry.writtenName = event.target.value;
+ entry.writingChecked = false;
+ event.target.removeAttribute("aria-invalid");
+ byId("writtenPlaceResult").textContent = "";
+});
+byId("writePlace").addEventListener("submit", event => {
+ event.preventDefault();
+ const entry = practice[currentPhoto];
+ if (!entry.writtenName.trim()) {
+  byId("writtenPlaceResult").textContent = "Tippe zuerst den Namen ein.";
+  return;
+ }
+ entry.writingChecked = true;
+ checkWrittenPlace();
 });
 byId("checkPictureGap").addEventListener("click",()=>{
  const entry = practice[currentPhoto];
@@ -459,8 +518,30 @@ byId("saidSentence").addEventListener("change",event=>{
 });
 showPracticePhoto(0);
 practiceProgress();
+const translationDialog = byId("translationDialog");
+document.querySelectorAll(".translation").forEach(detail => {
+ const button = document.createElement("button");
+ button.type = "button";
+ button.textContent = "Deutsch anzeigen";
+ button.setAttribute("aria-haspopup","dialog");
+ const container = document.createElement("div");
+ container.id = detail.id;
+ container.className = detail.className;
+ container.hidden = detail.hidden;
+ const text = detail.querySelector("p");
+ text.hidden = true;
+ button.addEventListener("click", () => {
+  byId("translationText").textContent = text.textContent;
+  translationDialog.showModal();
+ });
+ container.append(button,text);
+ detail.replaceWith(container);
+});
 </script>
 </html>
+
+
+
 
 
 
